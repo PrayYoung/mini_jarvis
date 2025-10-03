@@ -1,6 +1,6 @@
 # mini_jarvis · Personal Knowledge Agent
 
-![mini_jarvis logo](docs/assets/mini-jarvis-logo.svg)
+![mini_jarvis logo](./docs/assets/mini-jarvis-logo.svg)
 
 [![FastAPI](https://img.shields.io/badge/backend-FastAPI-109989?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) [![Next.js](https://img.shields.io/badge/frontend-Next.js-000000?logo=next.js&logoColor=white)](https://nextjs.org/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Poetry](https://img.shields.io/badge/build-Poetry-60A5FA?logo=poetry&logoColor=white)](https://python-poetry.org/)
 
@@ -27,7 +27,7 @@ Mini Jarvis transforms selected Confluence spaces into a private Retrieval-Augme
 
 ## Architecture
 
-![System architecture](docs/assets/mini-jarvis-architecture.svg)
+![System architecture](./docs/assets/mini-jarvis-architecture.svg)
 
 1. **Confluence ingest** – OAuth/PAT authentication, space + label allowlists, delta sync.
 2. **ETL & storage** – HTML sanitised into heading-aware chunks; Gemini embeddings hashed locally when offline; vectors land in Qdrant, text in BM25.
