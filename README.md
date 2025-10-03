@@ -27,7 +27,7 @@ Mini Jarvis transforms selected Confluence spaces into a private Retrieval-Augme
 
 ## Architecture
 
-![System architecture](docs/assets/mini_jarvis-architecture.svg)
+![System architecture](docs/assets/mini-jarvis-architecture.svg)
 
 1. **Confluence ingest** – OAuth/PAT authentication, space + label allowlists, delta sync.
 2. **ETL & storage** – HTML sanitised into heading-aware chunks; Gemini embeddings hashed locally when offline; vectors land in Qdrant, text in BM25.
