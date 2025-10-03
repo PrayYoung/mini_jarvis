@@ -1,0 +1,66 @@
+<svg width="920" height="420" viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">mini_jarvis Architecture</title>
+  <desc id="desc">Diagram illustrating data flow between Confluence, sync jobs, vector store, FastAPI backend, Gemini, and Next.js UI.</desc>
+  <style>
+    .box { fill:#0f172a; stroke:#1d4ed8; stroke-width:2; rx:12; ry:12; }
+    .label { fill:#e2e8f0; font-family:'Inter','Segoe UI',sans-serif; font-size:18px; font-weight:600; }
+    .caption { fill:#94a3b8; font-family:'Inter','Segoe UI',sans-serif; font-size:14px; }
+    .arrow { stroke:#38bdf8; stroke-width:2.5; marker-end:url(#arrowhead); fill:none; }
+    .bg { fill:#020617; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8" />
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="420" rx="24" />
+
+  <rect class="box" x="48" y="70" width="180" height="120" />
+  <text class="label" x="138" y="110" text-anchor="middle">Confluence</text>
+  <text class="caption" x="138" y="140" text-anchor="middle">Spaces + pages</text>
+  <text class="caption" x="138" y="160" text-anchor="middle">OAuth / PAT (read-only)</text>
+
+  <rect class="box" x="276" y="46" width="220" height="168" />
+  <text class="label" x="386" y="86" text-anchor="middle">Sync Service</text>
+  <text class="caption" x="386" y="116" text-anchor="middle">ConfluenceClient</text>
+  <text class="caption" x="386" y="136" text-anchor="middle">HTML → chunks → embeddings</text>
+  <text class="caption" x="386" y="156" text-anchor="middle">APScheduler cron + manual trigger</text>
+
+  <rect class="box" x="556" y="46" width="150" height="168" />
+  <text class="label" x="631" y="86" text-anchor="middle">Qdrant</text>
+  <text class="caption" x="631" y="116" text-anchor="middle">Vectors + metadata</text>
+  <text class="caption" x="631" y="136" text-anchor="middle">Cosine similarity</text>
+  <text class="caption" x="631" y="156" text-anchor="middle">On-disk payloads</text>
+
+  <rect class="box" x="736" y="46" width="150" height="168" />
+  <text class="label" x="811" y="86" text-anchor="middle">Gemini</text>
+  <text class="caption" x="811" y="116" text-anchor="middle">Embeddings + 1.5 Pro</text>
+  <text class="caption" x="811" y="136" text-anchor="middle">Citations enforced</text>
+
+  <rect class="box" x="276" y="236" width="220" height="148" />
+  <text class="label" x="386" y="276" text-anchor="middle">FastAPI Backend</text>
+  <text class="caption" x="386" y="306" text-anchor="middle">Auth • RAG pipeline</text>
+  <text class="caption" x="386" y="326" text-anchor="middle">Audit logging • Scheduler</text>
+
+  <rect class="box" x="556" y="236" width="220" height="148" />
+  <text class="label" x="666" y="276" text-anchor="middle">Next.js UI & API</text>
+  <text class="caption" x="666" y="306" text-anchor="middle">Chat • Settings • Audit export</text>
+  <text class="caption" x="666" y="326" text-anchor="middle">HTTP-only cookie session</text>
+
+  <path class="arrow" d="M228 130 H276" />
+  <path class="arrow" d="M496 130 H556" />
+  <path class="arrow" d="M706 130 H736" />
+  <path class="arrow" d="M631 214 V236" />
+  <path class="arrow" d="M386 214 V236" />
+  <path class="arrow" d="M496 310 H556" />
+  <path class="arrow" d="M556 118 H496" marker-end="url(#arrowhead)" />
+  <path class="arrow" d="M276 310 H228" marker-end="url(#arrowhead)" />
+
+  <text class="caption" x="266" y="120" text-anchor="end">HTML + metadata</text>
+  <text class="caption" x="540" y="120" text-anchor="end">Vectors</text>
+  <text class="caption" x="752" y="120" text-anchor="end">Context prompts</text>
+  <text class="caption" x="666" y="220" text-anchor="middle">Context snippets</text>
+  <text class="caption" x="386" y="220" text-anchor="middle">Query embeddings</text>
+  <text class="caption" x="506" y="298" text-anchor="middle">Answers + citations</text>
+  <text class="caption" x="266" y="300" text-anchor="end">User questions</text>
+</svg>

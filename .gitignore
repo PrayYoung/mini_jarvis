@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.poetry*
+.cache/
+.ipynb_checkpoints/
+node_modules/
+web/.next/
+web/out/
+web/node_modules/
+.poetry.lock
+*.sqlite3
+.DS_Store
+.idea/
+.vscode/
+coverage/
+data/audit-log.db
